@@ -1,0 +1,51 @@
+<!-- FEATURED BOOKS -->
+<section id="books" class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="flex flex-col sm:flex-row justify-between items-center mb-5 sm:mb-8">
+        
+        <h2 class="text-lg sm:text-2xl font-bold mb-1 sm:mb-0">Popular Books</h2>
+
+        <a href="{% url 'book' %}">
+            <div
+                class="flex items-center gap-2 text-[10px] sm:text-sm text-zinc-500 border border-zinc-300 px-2 py-2 sm:px-4 sm:py-2 rounded-lg transition-colors group">
+                View all books
+                <svg class='transition-transform duration-300 group-hover:translate-x-2' width="11" height="11"
+                    viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M.5 5.164h9.333M5.167.5l4.666 4.667-4.666 4.666" stroke="#71717B" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+    <div id="bookList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+
+        <!-- BOOK 1 -->
+        {% for popular in populars %}
+        <div
+            class="book bg-white rounded-xl shadow-sm overflow-hidden p-2 hover:-translate-y-1 transition duration-300 ease-in-out">
+            <div class="mb-3">
+                <img class="rounded-md max-h-40 w-auto h-full sm:w-auto sm:h-full mx-auto object-cover" src="{{ popular.image.url }}"
+                    alt="officeImage">
+            </div>
+            <span class="px-2 py-1 mt-4 bg-sky-100 rounded-full text-green-500 text-[8px] sm:text-[10px] my-1">
+                {{ popular.type }}
+            </span>
+            <h3 class="text-sm sm:text-md font-bold my-1 tracking-wider line-clamp-1">{{ popular.title }}</h3>
+            <p class="text-xs sm:text-sm text-gray-500 my-1 line-clamp-1">{{ popular.author }}</p>
+            <p class="text-gray-500 my-1 text-[8px] sm:text-[10px] tracking-widest line-clamp-1"><i class="fa-regular fa-eye"></i> 4.8
+                K </p>
+
+            <a href="{% url 'view_detail' popular.id %}">
+                <button class="w-full bg-blue-950 text-[13px] sm:text-[16px] text-white py-2 rounded-md mt-4 line-clamp-1 hover:cursor-pointer">
+                    View Details
+                </button>
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>

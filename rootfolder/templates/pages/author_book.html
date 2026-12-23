@@ -1,0 +1,14 @@
+{% extends 'main.html' %}
+
+
+{% block title %}
+    {{ author_book.name }}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- author book page -->
+{% include 'partials/author/author_book.html' %}
+
+{% endblock %}

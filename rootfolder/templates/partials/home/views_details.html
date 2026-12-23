@@ -1,0 +1,115 @@
+{% load static %}
+
+<!-- ================= MAIN CONTAINER ================= -->
+<main class="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-32">
+
+
+
+
+    <!-- ================= NEWS ARTICLE CARD ================= -->
+
+    <article class="flex justify-center">
+
+
+        <div class="flex flex-col">
+
+
+            <!-- BACK TO NEWS -->
+            <div>
+                <button onclick="history.back()" class="mt-25 mb-3">
+                    <div
+                        class="flex items-center gap-2 text-sm text-zinc-500 border border-zinc-300 px-4 py-2 rounded-lg transition-colors group hover:cursor-pointer">
+                        <svg class='transition-transform duration-300 group-hover:-translate-x-2' width="11" height="11"
+                            viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.5 5.5H.5M.5 5.5L5.167.833M.5 5.5L5.167 10.167" stroke="#71717B"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Go Back
+                    </div>
+                </button>
+            </div>
+
+
+            <article
+                class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm w-200 h-auto flex justify-center">
+
+
+                <!-- COVER IMAGE -->
+                <div class="w-full h-full sm:h-[380px]
+                        md:h-[470px] overflow-hidden">
+
+                    <img src="{{views_details.image.url}}" alt="News Cover Image"
+                        class="w-full h-full object-cover object-center">
+
+                </div>
+
+
+
+                <!-- ARTICLE CONTENT -->
+                <div class="px-6 py-9 md:px-10 md:py-10 w-full">
+
+
+                    <!-- Type -->
+                    <div class="mb-7">
+
+                        <span class="px-2 py-1 mt-4 bg-sky-100 rounded-full text-green-500 text-[10px] my-1">
+                            {{ views_details.type }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Title -->
+                    <h1 class="text-2xl md:text-3xl
+                           font-semibold leading-snug
+                           text-[#1e3351] mb-6">
+
+                        {{views_details.title}}
+
+                    </h1>
+
+
+                    <!-- Author -->
+                    <p class="text-base md:text-lg
+                          leading-8 text-[#1e3351] mb-6">
+
+                        {{views_details.author}}
+
+                    </p>
+
+
+                    <!-- Current Date -->
+                    <p class="text-sm md:text-base
+                          text-slate-500 mb-8">
+
+                        {{views_details.current_date}}
+
+                    </p>
+
+
+                    <!-- DIVIDER -->
+                    <div class="border-t border-slate-200 my-7"></div>
+
+
+                    <!-- PDF file link -->
+                    <div class="space-y-5 text-base
+                            md:text-lg leading-8
+                            text-[#243b59]">
+
+                        <a href="{{ views_details.pdf_file.url }}" class="inline-block mt-5 px-6 py-3 bg-blue-900 text-white rounded-lg hover:-translate-y-1 transition-all duration-300">
+                            Views PDF File
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </article>
+
+
+</main>

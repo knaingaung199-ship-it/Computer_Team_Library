@@ -1,0 +1,102 @@
+{% load static %}
+
+<!-- HERO SECTION -->
+<section class="relative text-white overflow-hidden py-0 sm:py-5">
+
+    <!-- Background Slideshow -->
+    <div id="hero-background" class="absolute inset-0 bg-cover bg-center transition-opacity duration-[5000ms]">
+
+        <div class="relative w-full h-[600px] overflow-hidden">
+
+            <img src="{% static 'image/library1.jpg' %}"
+                class="slide absolute inset-0 w-auto h-100 sm:w-full sm:h-full object-cover opacity-100 transition-opacity duration-[2000ms]">
+
+            <img src="{% static 'image/library2.avif' %}"
+                class="slide absolute inset-0 w-auto h-100 sm:w-full sm:h-full object-cover opacity-0 transition-opacity duration-[2000ms]">
+
+            <img src="{% static 'image/library3.jpg' %}"
+                class="slide absolute inset-0 w-auto h-100 sm:w-full sm:h-full object-cover opacity-0 transition-opacity duration-[2000ms]">
+
+            <img src="{% static 'image/library4.avif' %}"
+                class="slide absolute inset-0 w-auto h-100 sm:w-full sm:h-full object-cover opacity-0 transition-opacity duration-[2000ms]">
+
+            <img src="{% static 'image/library5.jpg' %}"
+                class="slide absolute inset-0 w-auto h-100 sm:w-full sm:h-full object-cover opacity-0 transition-opacity duration-[2000ms]">
+
+        </div>
+
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 pt-15 pb-5 md:py-15">
+
+        <div class="max-w-7xl flex justify-between items-center gap-10">
+
+
+            <section class="">
+                <h1 class="text-xl sm:text-2xl lg:text-4xl xl:text-6xl font-extrabold leading-tight">
+                    Discover <div class="text-yellow-400">Knowledge ,</div>
+                    Explore a Better World
+                </h1>
+
+                <p class="text-slate-200 mt-1 sm:mt-6 text-[8px] sm:text-[15px]">
+                    Your online library for endless learning and inspiration.
+                </p>
+
+                <form action="{% url 'search' %}" method="GET" class="relative ">
+
+                    <div class="mt-5 sm:mt-8 flex bg-white p-1 sm:p-2 rounded-xl px-auto max-w-[100%] sm:max-w-lg">
+
+                        <input type="search" name="search" placeholder="Search books..."
+                            value="{{ request.GET.search|default:'' }}"
+                            class="flex-1 px-1 py-0 sm:px-4 sm:py-3 text-slate-800 outline-none placeholder text-xs sm:text-[15px]">
+
+                        <button type="submit"
+                            class="bg-blue-950 text-[13px] sm:text-[16px] text-white -ml-14 sm:ml-auto py-1 px-3 sm:py-auto sm:px-6 rounded-lg cursor-pointer hover:shadow-xl hover:scale-105 transition duration-300 ease-in-out">
+                            Search
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- FLOATING BOOKS -->
+             <section class="hidden md:flex text-right">
+                <div class="flex items-center justify-center gap-3">
+                    
+                    {% if book1 %}
+                    <a href="{% url 'view_detail' book1.id %}">
+                        <img src="{% static 'image/bg-image2.png' %}" alt="book_1" class="w-28 md:w-36 rounded-md -rotate-12 hover:scale-110 animate-float transition duration-500 hover:cursor-pointer">
+                    </a>
+                    {% endif %}
+                   
+                    {% if book2 %}
+                    <a href="{% url 'view_detail' book2.id %}">
+                        <img src="{% static 'image/Elon-Musk-book.png' %}" alt="book_2" class="w-32 md:w-40 rounded-md hover:scale-110 animate-float2 transition duration-500 hover:cursor-pointer">
+                    </a>
+                    {% endif %}
+
+                    {% if book1 %}
+                    <a href="{% url 'view_detail' book3.id %}">
+                        <img src="{% static 'image/bg-image1.png' %}" alt="book_3" class="w-28 md:w-36 rounded-md rotate-12 hover:scale-110 animate-float3 transition duration-500 hover:cursor-pointer">
+                    </a>
+                    {% endif %}
+
+                </div>
+            </section>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Slideshow လုပ်ထားစော် -->
+<script src="{% static 'js/slideshow.js' %}"></script>
+
+
+<!-- animation css design -->
+<link rel="stylesheet" href="{% static 'css/book_animation.css' %}">

@@ -1,0 +1,38 @@
+<!-- CATEGORIES -->
+<section id="categories" class="max-w-7xl mx-auto py-5 px-6 sm:py-10">
+
+    <h2 class="text-lg sm:text-2xl font-bold mb-2 sm:mb-7 text-center sm:text-left">Browse Categories</h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+
+        <!-- Programming -->
+        {% for list in home_category %}
+
+        <a href="{% url 'dropdown' list.id %}"
+           class="group flex flex-col items-center justify-center
+                  bg-white border border-gray-200 rounded-3xl
+                  py-2 sm:py-6 px-4 hover:border-blue-800
+                  hover:shadow-lg hover:-translate-y-1
+                  transition-all duration-300">
+
+            <span class="text-3xl mb-2
+                         group-hover:scale-110 transition">
+                <img src="{{ list.image_icon.url }}" alt="category book icons" class="w-auto h-10 sm:w-full sm:h-15">
+            </span>
+            <!-- bg-gradient-to-r from-[#b8862d] via-[#ebd089] to-[#c49238] -->
+
+            <h3 class="text-xs sm:text-xl font-semibold text-gray-900">
+                {{ list.name }}
+            </h3>
+            
+            <p class="text-xs sm:text-sm text-gray-500 mt-2">
+                {{ list.total_books }} Books
+            </p>
+
+        </a>
+
+        {% endfor %}
+
+
+    </div>
+</section>

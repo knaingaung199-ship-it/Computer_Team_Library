@@ -1,0 +1,53 @@
+<!-- FEATURED BOOKS -->
+<section id="books" class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="flex flex-col sm:flex-row justify-between items-center mb-8">
+
+        <h2 class="text-2xl font-bold mb-3 sm:mb-0">All Books</h2>
+
+        <button onclick="history.back()">
+            <div
+                class="flex items-center gap-2 text-xs sm:text-sm text-zinc-500 border border-zinc-300 px-4 py-2 rounded-lg transition-colors group hover:cursor-pointer">
+                <svg class='transition-transform duration-300 group-hover:-translate-x-2' width="11" height="11"
+                    viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9.5 5.5H.5M.5 5.5L5.167.833M.5 5.5L5.167 10.167" stroke="#71717B" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Go Back 
+            </div>
+        </button>
+
+    </div>
+
+    <div id="bookList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+
+        <!-- BOOK 1 -->
+        {% for all_book in all_books %}
+
+        <div
+            class="book bg-white rounded-xl shadow-sm overflow-hidden p-2 hover:-translate-y-1 transition duration-300 ease-in-out">
+            <div class="mb-3">
+                <img class="rounded-md max-h-40 w-full h-50 mx-auto object-cover" src="{{ all_book.image.url }}"
+                    alt="officeImage">
+            </div>
+            <span class="px-2 py-1 mt-4 bg-sky-100 rounded-full text-green-500 text-[10px] my-1">
+                {{ all_book.type }}
+            </span>
+            <h3 class="text-md font-bold my-1 tracking-wider line-clamp-1">{{ all_book.title }}</h3>
+            <p class="text-sm text-gray-500 my-1 line-clamp-1">{{ all_book.author }}</p>
+            <p class="text-gray-500 my-1 text-[10px] tracking-widest line-clamp-1"><i class="fa-regular fa-eye"></i> 4.8
+                K </p>
+
+            <a href="{% url 'view_detail' all_book.id %}">
+                <button class="w-full bg-blue-950 text-white py-2 rounded-md mt-4 line-clamp-1 hover:cursor-pointer">
+                    View Details
+                </button>
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>

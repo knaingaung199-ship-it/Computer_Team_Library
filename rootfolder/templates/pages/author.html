@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+
+
+{% block title %}
+    {{ author.name }}
+{% endblock %}
+
+
+
+{% block content %}
+
+
+{% include 'partials/author/hero.html' %}
+
+{% include 'partials/author/author.html' %}
+
+
+{% endblock %}

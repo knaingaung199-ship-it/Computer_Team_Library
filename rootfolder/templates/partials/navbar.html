@@ -1,0 +1,163 @@
+{% load static %}
+
+
+<section id="nav-wrapper"
+    class="fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-out pt-0 px-0 bg-white/70 backdrop-blur-sm">
+
+    <nav id="site-navbar"
+        class="w-full max-w-7xl mx-auto px-6 py-0 sm:py-2 flex items-center justify-between gap-4 bg-transparent rounded-none shadow-none transition-all duration-300 ease-out">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center">
+                <img src="{% static 'logo/website_logo.png' %}" alt="logo book"
+                    class="w-auto h-5 sm:h-9 object-contain">
+                <img src="{% static 'logo/website_logo1.webp' %}" alt="logo image"
+                    class="hidden sm:flex w-auto h-5 sm:h-9 object-contain">
+            </div>
+        </a>
+
+
+        <!-- MOBILE ICON NAVIGATION -->
+        <div class="flex lg:hidden flex-1 items-center justify-evenly
+            min-w-0 gap-1">
+
+            <!-- HOME -->
+            <a href="{% url 'home' %}" title="Home"
+                class="mobile-icon {% if request.resolver_match.url_name == 'home' %}mobile-active{% endif %}">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <!-- BOOKS -->
+            <a href="{% url 'book' %}" title="Books"
+                class="mobile-icon {% if request.resolver_match.url_name == 'book' %}mobile-active{% endif %}">
+                <i class="fa-solid fa-book-open"></i>
+            </a>
+
+            <!-- AUTHORS -->
+            <a href="{% url 'author' %}" title="Authors"
+                class="mobile-icon {% if request.resolver_match.url_name == 'author' %}mobile-active{% endif %}">
+                <i class="fa-solid fa-pen-nib"></i>
+            </a>
+
+            <!-- CATEGORIES -->
+            <details class="relative">
+                <summary class="mobile-icon list-none cursor-pointer" title="Categories">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                </summary>
+
+                <div class="absolute top-full right-0 mt-4 w-40
+                    bg-white rounded-xl shadow-xl border border-gray-200
+                    py-2 z-[100]">
+
+                    {% for category in categories %}
+                    <a href="{% url 'dropdown' category.id %}" class="block px-4 py-2 text-xs text-gray-600
+                      hover:bg-blue-50 hover:text-blue-900">
+                        {{ category.name }}
+                    </a>
+                    {% endfor %}
+
+                </div>
+            </details>
+
+            <!-- CONTACT -->
+            <a href="{% url 'contact' %}" title="Contact"
+                class="mobile-icon {% if request.resolver_match.url_name == 'contact' %}mobile-active{% endif %}">
+                <i class="fa-solid fa-users"></i>
+            </a>
+
+        </div>
+        <!-- END MOBILE ICON NAVIGATION -->
+
+
+        <!-- NAVIGATION -->
+        <div class="hidden lg:flex items-center gap-8 font-medium text-slate-600 text-sm">
+            <a href="{% url 'home' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                Home
+            </a>
+
+            <a href="{% url 'book' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'book' %}active{% endif %}">
+                Books
+            </a>
+
+            <a href="{% url 'author' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'author' %}active{% endif %}">
+                Authors
+            </a>
+
+            <div class="relative group">
+                <button type="button"
+                    class="flex items-center gap-1.5 cursor-pointer bg-transparent border-0 text-slate-600 hover:text-slate-900">
+                    Categories
+                    <svg id="desktopChevron" class="transition-transform group-hover:rotate-180" width="10" height="6"
+                        viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="m1 1 4 4 4-4" stroke="#71717b" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+
+                <div
+                    class="absolute top-full left-0 mt-2 w-44 bg-white border border-zinc-200 rounded-2xl shadow-xl py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                    {% for category in categories %}
+                    <a href="{% url 'dropdown' category.id %}"
+                        class="block px-4 py-2 text-sm text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900">
+                        {{ category.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a href="{% url 'contact' %}"
+                class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+                Contacts
+            </a>
+        </div>
+
+        <!-- RIGHT SECTION -->
+        <div class="flex items-center gap-4 shrink-0">
+
+            <!-- SEARCH -->
+            <form action="{% url 'search' %}" method="GET" class="relative hidden md:block">
+                <div class="flex items-center bg-slate-100/50 border border-gray-300 rounded-full px-3.5 py-1.5">
+                    <input type="search" name="search" placeholder="Search books..."
+                        value="{{ request.GET.search|default:'' }}"
+                        class="bg-transparent outline-none w-32 lg:w-40 text-gray-700 text-sm">
+
+                    <button type="submit" class="cursor-pointer ml-1">
+                        <i
+                            class="fa-solid fa-magnifying-glass text-gray-400 text-sm hover:text-gray-600 transition duration-300"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- LOG IN BUTTON -->
+            <a href="{% url 'login' %}" class="shrink-0">
+                <button type="button"
+                    class="group relative px-2 py-1.5 sm:px-4 sm:py-2 bg-gradient-to-r from-cyan-800 to-blue-950 rounded-full font-bold text-[9px] sm:text-sm text-white overflow-hidden transform transition-all duration-300 ease-in-out hover:scale-105 cursor-pointer">
+                    <div class="flex items-center gap-1 text-gray-200">
+                        <span class="relative z-10 tracking-wide">LOGIN</span>
+                        <svg class="w-2 h-2 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1"
+                            viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M7 4.5C7 3.7 7.9 3.2 8.6 3.7L19 11.2C19.7 11.7 19.7 12.7 19 13.2L8.6 20.7C7.9 21.2 7 20.7 7 19.9V4.5Z" />
+                        </svg>
+                    </div>
+                    <div
+                        class="absolute inset-0 w-1/4 h-full bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-30 transform -skew-x-12 group-hover:translate-x-[400%] transition-all duration-700">
+                    </div>
+                </button>
+            </a>
+
+        </div>
+    </nav>
+
+</section>
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="{% static 'js/navbar.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'css/search_box_cross.css' %}">
